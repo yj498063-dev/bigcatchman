@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>한잔·한입·한바늘 — Landing</title>
+  <meta name="description" content="엔지니어 감성의 일상 실험실: 낚시·담금주·충남 서해안 맛집·공학적 루어 테스트" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23000000'/%3E%3Cpath d='M25 60c20-10 30-30 50-40' stroke='%23fff' stroke-width='6' fill='none'/%3E%3C/svg%3E" />
+  <style>
+    :root{
+      --bg:#0b0d10; --card:#111419; --muted:#9aa4b2; --text:#e6edf3; --brand:#6ee7b7; --brand-2:#60a5fa; --ring:#1f2937;
+      --rad:18px; --shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Apple SD Gothic Neo, \B3CB\C6C0, Arial, "Helvetica Neue", Helvetica, "Apple Color Emoji","Segoe UI Emoji"; background:linear-gradient(180deg,var(--bg),#0e1117);}    
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1120px, 92%); margin-inline:auto}
+    .nav{position:sticky; top:0; backdrop-filter:saturate(180%) blur(10px); background:rgba(11,13,16,.6); border-bottom:1px solid #1f2937; z-index:40}
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .logo{display:flex; gap:10px; align-items:center; font-weight:700; letter-spacing:.2px}
+    .logo-badge{width:36px; height:36px; border-radius:10px; background:radial-gradient(120px 120px at -10% -10%, var(--brand) 0, #22d3ee 60%, transparent 61%), radial-gradient(180px 100px at 120% 120%, var(--brand-2), transparent 60%); box-shadow:inset 0 0 0 1px #1f2937}
+    .nav a{opacity:.9}
+    .nav-links{display:none; gap:22px; color:var(--muted)}
+    .btn{display:inline-grid; place-items:center; padding:12px 18px; border-radius:12px; border:1px solid #1f2937; background:linear-gradient(180deg,#161a22,#0f1319); color:var(--text); box-shadow:0 6px 18px rgba(0,0,0,.25); transition:transform .06s ease, border-color .2s}
+    .btn:hover{transform:translateY(-1px); border-color:#293445}
+    .btn.primary{background:linear-gradient(180deg,#1e293b,#0f172a); border-color:#263244}
+    .btn.accent{background:linear-gradient(180deg, #2dd4bf, #22c55e); color:#051309; font-weight:700}
+    .hero{display:grid; grid-template-columns:1.2fr 1fr; gap:34px; align-items:center; padding:72px 0}
+    .hero-card{background:linear-gradient(180deg,#0f1319,#0b0d10); border:1px solid #1f2937; border-radius:24px; padding:28px; box-shadow:var(--shadow)}
+    .eyebrow{display:inline-flex; align-items:center; gap:8px; color:#9ee6cf; letter-spacing:.3px; font-size:12px; border:1px solid #1f2937; padding:6px 10px; border-radius:999px; background:rgba(34,197,94,.08)}
+    .title{font-size:clamp(30px, 4.5vw, 54px); line-height:1.05; margin:14px 0; color:var(--text)}
+    .muted{color:var(--muted)}
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    .mock{border-radius:16px; border:1px solid #1f2937; background:linear-gradient(180deg,#0f131a,#0b0e12); padding:16px; min-height:360px; position:relative; overflow:hidden; box-shadow:var(--shadow)}
+    .mock .chip{position:absolute; inset:auto 16px 16px auto; padding:10px 14px; border-radius:999px; border:1px solid #193040; color:#a5f3fc; background:#0b1420; box-shadow:0 10px 30px rgba(0,0,0,.35)}
+    .grid{display:grid; gap:18px}
+    .features{grid-template-columns:repeat(3, 1fr); margin:10px 0 40px}
+    .card{background:linear-gradient(180deg,#0f1319,#0b0d10); border:1px solid #1f2937; border-radius:18px; padding:20px; box-shadow:var(--shadow)}
+    .card h3{margin:6px 0 4px}
+    .pill{display:inline-block; font-size:12px; color:#cbd5e1; padding:6px 10px; border:1px dashed #334155; border-radius:999px}
+    .icon{width:22px; height:22px; display:inline-grid; place-items:center; border-radius:8px; background:#0e1a14; color:#34d399; border:1px solid #1d2b22}
+    .section{padding:28px 0 64px}
+    .pricing{grid-template-columns:repeat(3, minmax(0, 1fr))}
+    .plan{padding:22px; border-radius:20px; border:1px solid #1f2937; background:linear-gradient(180deg,#10151d,#0c1016)}
+    .plan h4{margin:8px 0}
+    .price{font-size:34px; font-weight:800}
+    .cta-wrap{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+    .footer{padding:36px 0; border-top:1px solid #1f2937; color:#8b95a7}
+    .kbd{padding:2px 6px; border:1px solid #334155; border-bottom-width:2px; border-radius:6px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size:12px}
+    .badge{display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:10px; border:1px solid #193040; background:#0d1420; color:#a5b4fc}
+    .code{white-space:pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono"; background:#0a0e13; border:1px solid #1f2937; padding:12px; border-radius:12px; color:#d1d5db}
+
+    @media (max-width: 920px){
+      .hero{grid-template-columns:1fr; padding:48px 0}
+      .features{grid-template-columns:1fr;}
+      .pricing{grid-template-columns:1fr;}
+      .nav-links{display:none}
+    }
+    @media (min-width: 921px){ .nav-links{display:flex} }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="#">
+        <span class="logo-badge" aria-hidden></span>
+        <span>한잔·한입·한바늘</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">특징</a>
+        <a href="#pricing">요금</a>
+        <a href="#contact">문의</a>
+      </nav>
+      <a class="btn" href="#get-started">시작하기</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="get-started">
+      <div class="hero-card">
+        <span class="eyebrow">엔지니어 감성의 일상 실험실</span>
+        <h1 class="title">낚시·담금주·맛집·루어 실험을 하나의 스토리로.</h1>
+        <p class="muted">블로그와 유튜브를 하나의 여정으로 연결합니다. 공학적인 테스트, 서해안 로컬 맛집, 그리고 생활 실험의 기록까지 — 모두 한 곳에서.</p>
+        <div class="hero-actions">
+          <a class="btn accent" href="https://github.com/new" target="_blank" rel="noreferrer">템플릿 복제하기</a>
+          <a class="btn" href="#how">GitHub Pages로 배포</a>
+        </div>
+        <div style="margin-top:16px" class="muted">Tip: <span class="kbd">S</span> 를 눌러 저장, <span class="kbd">/</span> 로 탐색</div>
+      </div>
+      <div class="mock" aria-label="미리보기">
+        <div class="chip">Lightweight · Fast · Static</div>
+        <svg width="100%" height="100%" viewBox="0 0 800 480" role="img" aria-label="UI mock">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0%" stop-color="#0b1220"/>
+              <stop offset="100%" stop-color="#101827"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="800" height="480" fill="url(#g)" rx="16"/>
+          <rect x="40" y="40" width="720" height="80" rx="10" fill="#0f172a" stroke="#1f2937"/>
+          <rect x="40" y="140" width="340" height="220" rx="12" fill="#0f172a" stroke="#1f2937"/>
+          <rect x="400" y="140" width="360" height="220" rx="12" fill="#0f172a" stroke="#1f2937"/>
+          <rect x="40" y="380" width="720" height="60" rx="10" fill="#0f172a" stroke="#1f2937"/>
+        </svg>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="grid features">
+        <article class="card">
+          <span class="icon">⚙️</span>
+          <h3>정적 호스팅</h3>
+          <p class="muted">GitHub Pages로 서버 없이 빠르게 배포합니다.</p>
+          <span class="pill">무료·HTTPS 자동</span>
+        </article>
+        <article class="card">
+          <span class="icon">🧪</span>
+          <h3>실험 중심 스토리</h3>
+          <p class="muted">루어 유인 메커니즘, 담금주 실험 등 기록에 최적화.</p>
+          <span class="pill">블로그·유튜브 연동</span>
+        </article>
+        <article class="card">
+          <span class="icon">📱</span>
+          <h3>반응형 디자인</h3>
+          <p class="muted">모바일부터 데스크톱까지 매끈하게.</p>
+          <span class="pill">접근성 AA</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2 class="title" style="font-size:32px">간단한 요금(예시)</h2>
+      <div class="grid pricing" style="margin-top:16px">
+        <div class="plan">
+          <span class="badge">Starter</span>
+          <h4>개인 프로젝트</h4>
+          <div class="price">₩0</div>
+          <p class="muted">GitHub Pages + 템플릿 커스터마이즈</p>
+          <a class="btn" href="#how">시작</a>
+        </div>
+        <div class="plan" style="border-color:#2dd4bf">
+          <span class="badge">Pro</span>
+          <h4>개인 브랜딩</h4>
+          <div class="price">₩—</div>
+          <p class="muted">커스텀 도메인 + 분석 + SEO</p>
+          <a class="btn accent" href="#how">업그레이드</a>
+        </div>
+        <div class="plan">
+          <span class="badge">Team</span>
+          <h4>콜라보</h4>
+          <div class="price">₩—</div>
+          <p class="muted">블로그·유튜브 크로스 운영</p>
+          <a class="btn" href="#how">문의</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <h2 class="title" style="font-size:30px">GitHub Pages로 배포하는 법</h2>
+      <ol class="muted" style="line-height:1.8">
+        <li><strong>새 저장소 생성:</strong> <em>Public</em>으로 만들고 이름은 자유(예: <code>landing</code>).</li>
+        <li><strong>파일 업로드:</strong> 이 <code>index.html</code> 한 개만 올려도 됩니다.</li>
+        <li><strong>Pages 활성화:</strong> <span class="kbd">Settings → Pages</span>에서 <em>Source = Deploy from a branch</em>, <em>Branch = main / root</em> 선택.</li>
+        <li><strong>빌드 완료 대기:</strong> 잠시 후 상단에 배포 URL이 표시됩니다. (예: <code>https://사용자명.github.io/저장소명</code>)</li>
+        <li><strong>커스텀 도메인(선택):</strong> 도메인이 있다면 <span class="kbd">Settings → Pages → Custom domain</span>에서 연결하고 CNAME 설정.</li>
+      </ol>
+      <details style="margin-top:14px">
+        <summary class="btn" style="display:inline-block">로컬에서 Git으로 올리기(선호 시)</summary>
+        <div class="code" aria-label="Git 명령어">
+          mkdir landing && cd landing
+          echo "(여기에 위 index.html 저장)" > index.html
+          git init
+          git add . && git commit -m "init"
+          git branch -M main
+          git remote add origin https://github.com/USER/landing.git
+          git push -u origin main
+        </div>
+      </details>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="card">
+        <h2 style="margin:0 0 6px">콜라보/제휴 문의</h2>
+        <p class="muted" style="margin:0 0 10px">메일: <a href="mailto:yj573@naver.com">yj573@naver.com</a></p>
+        <form onsubmit="event.preventDefault(); alert('감사합니다! 메일로 연락주세요: yj573@naver.com');" aria-label="문의 폼">
+          <div class="grid" style="grid-template-columns:1fr 1fr; gap:12px">
+            <input aria-label="이름" required placeholder="이름" style="padding:12px;border-radius:12px;border:1px solid #1f2937;background:#0a0e13;color:var(--text)" />
+            <input aria-label="이메일" required type="email" placeholder="이메일" style="padding:12px;border-radius:12px;border:1px solid #1f2937;background:#0a0e13;color:var(--text)" />
+          </div>
+          <textarea aria-label="메시지" required placeholder="메시지" rows="4" style="margin-top:12px;width:100%;padding:12px;border-radius:12px;border:1px solid #1f2937;background:#0a0e13;color:var(--text)"></textarea>
+          <div class="cta-wrap" style="margin-top:10px">
+            <button class="btn accent" type="submit">메시지 보내기</button>
+            <span class="muted">※ 정적 사이트라 실제 전송은 메일로 부탁드립니다.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap">
+      <span>© <span id="y"></span> 한잔·한입·한바늘</span>
+      <a class="muted" href="#">개인정보 처리방침</a>
+    </div>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear()</script>
+</body>
+</html>
